@@ -31,7 +31,7 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.web.servlet.DispatcherServlet;
 
 /**
- * {@link EnableAutoConfiguration Auto-configuration} for /healthz endpoint.
+ * {@link EnableAutoConfiguration Auto-configuration} for /varz endpoint.
  * 
  * @author Dave Syer
  */
