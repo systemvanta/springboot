@@ -44,8 +44,8 @@ public class VarzContextServiceBootstrapApplicationTests {
 
 	@BeforeClass
 	public static void start() throws Exception {
-		final String[] args = new String[] { "--container.port=" + port,
-				"--container.management_port=" + managementPort };
+		final String[] args = new String[] { "--server.port=" + port,
+				"--management.port=" + managementPort };
 		Future<ConfigurableApplicationContext> future = Executors
 				.newSingleThreadExecutor().submit(
 						new Callable<ConfigurableApplicationContext>() {
