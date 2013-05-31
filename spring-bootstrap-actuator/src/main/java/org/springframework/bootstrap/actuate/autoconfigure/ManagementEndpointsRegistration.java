@@ -28,7 +28,7 @@ import org.springframework.context.annotation.Import;
 @Configuration
 @ConditionalOnManagementContext
 @Import({ MetricsConfiguration.class, HealthConfiguration.class,
-		ShutdownConfiguration.class, TraceConfiguration.class })
+		ShutdownConfiguration.class, TraceConfiguration.class, BeansConfiguration.class })
 public class ManagementEndpointsRegistration {
 
 }
