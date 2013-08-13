@@ -17,12 +17,17 @@
 package org.springframework.boot.logging.logback;
 
 import org.apache.commons.logging.Log;
-import org.apache.commons.logging.LogFactory;
+import org.apache.commons.logging.impl.SLF4JLogFactory;
 import org.junit.After;
+import org.junit.Before;
 import org.junit.Rule;
 import org.junit.Test;
 import org.springframework.boot.OutputCapture;
+import org.springframework.boot.logging.LogLevel;
+import org.springframework.util.StringUtils;
 
+import static org.hamcrest.Matchers.equalTo;
+import static org.junit.Assert.assertThat;
 import static org.junit.Assert.assertTrue;
 
 /**
@@ -33,10 +38,17 @@ import static org.junit.Assert.assertTrue;
 public class LogbackLoggingSystemTests {
 
 	@Rule
-	public OutputCapture outputCapture = new OutputCapture();
+	public OutputCapture output = new OutputCapture();
 
 	private LogbackLoggingSystem loggingSystem = new LogbackLoggingSystem(getClass()
 			.getClassLoader());
+
+	private Log logger;
+
+	@Before
+	public void setup() {
+		this.logger = new SLF4JLogFactory().getInstance(getClass().getName());
+	}
 
 	@After
 	public void clear() {
@@ -46,13 +58,12 @@ public class LogbackLoggingSystemTests {
 	}
 
 	@Test
-	public void testDefaultConfigLocation() throws Exception {
+	public void testNonDefaultConfigLocation() throws Exception {
 		this.loggingSystem.initialize("classpath:logback-nondefault.xml");
-		Log logger = LogFactory.getLog(LogbackLoggingSystemTests.class);
-		logger.info("Hello world");
-		String output = this.outputCapture.toString().trim();
+		this.logger.info("Hello world");
+		String output = this.output.toString().trim();
 		assertTrue("Wrong output:\n" + output, output.contains("Hello world"));
-		assertTrue("Wrong output:\n" + output, output.startsWith("/tmp/spring.log"));
+		assertTrue("Wrong output:\n" + output, output.contains("/tmp/spring.log"));
 	}
 
 	@Test(expected = IllegalStateException.class)
@@ -63,6 +74,16 @@ public class LogbackLoggingSystemTests {
 	@Test(expected = IllegalArgumentException.class)
 	public void testNullConfigLocation() throws Exception {
 		this.loggingSystem.initialize(null);
+	}
+
+	@Test
+	public void setLevel() throws Exception {
+		this.loggingSystem.initialize();
+		this.logger.debug("Hello");
+		this.loggingSystem.setLogLevel("org.springframework.boot", LogLevel.DEBUG);
+		this.logger.debug("Hello");
+		assertThat(StringUtils.countOccurrencesOf(this.output.toString(), "Hello"),
+				equalTo(1));
 	}
 
 }
