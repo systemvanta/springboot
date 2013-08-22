@@ -27,6 +27,7 @@ import org.springframework.context.annotation.Configuration;
  * and tends not to deadlock in high volume environments.
  * 
  * @author Dave Syer
+ * @see DataSourceAutoConfiguration
  */
 @Configuration
 public class TomcatDataSourceConfiguration extends AbstractDataSourceConfiguration {
