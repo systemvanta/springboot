@@ -19,25 +19,25 @@ package org.springframework.boot.loader;
 import java.util.List;
 
 /**
- * {@link Launcher} for JAR based archives. This launcher assumes that dependency jars are
- * included inside a {@code /lib} directory.
+ * {@link AbstractLauncher} for JAR based archives. This launcher assumes that dependency
+ * jars are included inside a {@code /lib} directory.
  * 
  * @author Phillip Webb
  */
-public class JarLauncher extends Launcher {
+public class JarLauncher extends AbstractLauncher {
+
+	public static void main(String[] args) {
+		new JarLauncher().launch(args);
+	}
 
 	@Override
-	protected boolean isNestedArchive(Archive.Entry entry) {
+	public boolean isArchive(Archive.Entry entry) {
 		return !entry.isDirectory() && entry.getName().startsWith("lib/");
 	}
 
 	@Override
 	protected void postProcessLib(Archive archive, List<Archive> lib) throws Exception {
 		lib.add(0, archive);
-	}
-
-	public static void main(String[] args) {
-		new JarLauncher().launch(args);
 	}
 
 }
