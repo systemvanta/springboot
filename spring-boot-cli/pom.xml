@@ -42,10 +42,6 @@
 			<artifactId>jopt-simple</artifactId>
 		</dependency>
 		<dependency>
-			<groupId>org.apache.ivy</groupId>
-			<artifactId>ivy</artifactId>
-		</dependency>
-		<dependency>
 			<groupId>org.codehaus.groovy</groupId>
 			<artifactId>groovy</artifactId>
 		</dependency>
@@ -55,15 +51,11 @@
 			<artifactId>groovy-templates</artifactId>
 			<optional>true</optional>
 		</dependency>
+		<!--  Provided -->
 		<dependency>
-			<groupId>junit</groupId>
-			<artifactId>junit</artifactId>
-			<scope>test</scope>
-		</dependency>
-		<!-- Provided (to ensure in m2 repo for @grab to resolve) -->
-		<dependency>
-			<groupId>org.springframework.integration</groupId>
-			<artifactId>spring-integration-dsl-groovy-core</artifactId>
+			<groupId>${project.groupId}</groupId>
+			<artifactId>spring-boot-cli-grape</artifactId>
+			<version>${project.version}</version>
 			<scope>provided</scope>
 		</dependency>
 		<!-- Test -->
@@ -78,7 +70,16 @@
 					<groupId>${project.groupId}</groupId>
 					<artifactId>spring-boot</artifactId>
 				</exclusion>
+				<exclusion>
+					<groupId>commons-logging</groupId>
+					<artifactId>commons-logging</artifactId>
+				</exclusion>
 			</exclusions>
+		</dependency>
+		<dependency>
+			<groupId>junit</groupId>
+			<artifactId>junit</artifactId>
+			<scope>test</scope>
 		</dependency>
 		<dependency>
 			<groupId>org.javassist</groupId>
@@ -95,9 +96,6 @@
                 <excludes>
                     <exclude>**/*.vpp</exclude>
                 </excludes>
-			</resource>
-			<resource>
-				<directory>${project.build.directory}/generated-resources</directory>
 			</resource>
 			<resource>
 				<directory>src/main/groovy</directory>
@@ -147,7 +145,6 @@
 									implementation="org.apache.maven.plugins.shade.resource.ServicesResourceTransformer" />
 								<transformer
 									implementation="org.apache.maven.plugins.shade.resource.ManifestResourceTransformer">
-									<mainClass>${start-class}</mainClass>
 								</transformer>
 							</transformers>
 							<createDependencyReducedPom>false</createDependencyReducedPom>
@@ -160,8 +157,14 @@
 				<inherited>false</inherited>
 				<configuration>
 					<descriptors>
-						<descriptor>src/main/assembly/descriptor.xml</descriptor>
+						<descriptor>src/main/assembly/repackage-jar.xml</descriptor>
+						<descriptor>src/main/assembly/bin-package.xml</descriptor>
 					</descriptors>
+					<archive>
+						<manifest>
+							<mainClass>${start-class}</mainClass>
+						</manifest>
+					</archive>
 				</configuration>
 				<executions>
 					<execution>
@@ -179,7 +182,7 @@
 				<executions>
 					<execution>
 						<id>generate-cli-properties</id>
-						<phase>generate-sources</phase>
+						<phase>compile</phase>
 						<configuration>
 							<target>
 								<typedef resource="foundrylogic/vpp/typedef.properties" />
@@ -187,7 +190,7 @@
 								<property name="dependencies" value="${project.parent}" />
 								<vppcopy
 									file="${basedir}/src/main/resources/META-INF/springcli.properties.vpp"
-									tofile="${project.build.directory}/generated-resources/META-INF/springcli.properties"
+									tofile="${project.build.directory}/classes/META-INF/springcli.properties"
 									overwrite="true" />
 							</target>
 						</configuration>
@@ -218,8 +221,7 @@
 								<pluginExecution>
 									<pluginExecutionFilter>
 										<groupId>org.apache.maven.plugins</groupId>
-										<artifactId>maven-antrun-plugin
-										</artifactId>
+										<artifactId>maven-antrun-plugin</artifactId>
 										<versionRange>[1.7,)</versionRange>
 										<goals>
 											<goal>run</goal>
