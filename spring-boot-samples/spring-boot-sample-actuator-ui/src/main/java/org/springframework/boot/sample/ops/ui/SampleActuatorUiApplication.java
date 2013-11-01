@@ -52,7 +52,7 @@ public class SampleActuatorUiApplication {
 	@Bean
 	public SecurityProperties securityProperties() {
 		SecurityProperties security = new SecurityProperties();
-		security.getBasic().setPath(""); // empty
+		security.getBasic().setPath(""); // empty so home page is unsecured
 		return security;
 	}
 
