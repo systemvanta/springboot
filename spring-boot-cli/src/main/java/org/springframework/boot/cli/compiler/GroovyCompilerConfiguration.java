@@ -24,6 +24,16 @@ package org.springframework.boot.cli.compiler;
 public interface GroovyCompilerConfiguration {
 
 	/**
+	 * Constant to be used when there is not {@link #getClasspath() classpath}.
+	 */
+	public static final String[] NO_CLASSPATH = {};
+
+	/**
+	 * Returns the scope in which the compiler operates.
+	 */
+	GroovyCompilerScope getScope();
+
+	/**
 	 * Returns if import declarations should be guessed.
 	 */
 	boolean isGuessImports();
@@ -34,8 +44,8 @@ public interface GroovyCompilerConfiguration {
 	boolean isGuessDependencies();
 
 	/**
-	 * @return a path for local resources (colon separated)
+	 * @return a path for local resources
 	 */
-	String getClasspath();
+	String[] getClasspath();
 
 }
