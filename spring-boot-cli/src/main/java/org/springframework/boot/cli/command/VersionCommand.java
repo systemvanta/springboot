@@ -27,7 +27,7 @@ import org.springframework.boot.cli.Log;
 public class VersionCommand extends AbstractCommand {
 
 	public VersionCommand() {
-		super("version", "Show the version");
+		super("version", "Show the version", true);
 	}
 
 	@Override
