@@ -31,6 +31,6 @@ public interface PublicMetrics {
 	/**
 	 * @return an indication of current state through metrics
 	 */
-	Collection<Metric> metrics();
+	Collection<Metric<?>> metrics();
 
 }
