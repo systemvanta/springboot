@@ -16,8 +16,6 @@
 
 package org.test.command
 
-import java.util.Collection;
-
 class TestCommand implements Command {
 
 	String name = "foo"
