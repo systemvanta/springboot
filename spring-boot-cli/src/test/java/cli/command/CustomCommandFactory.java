@@ -1,5 +1,5 @@
 /*
- * Copyright 2012-2013 the original author or authors.
+ * Copyright 2012-2014 the original author or authors.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -19,9 +19,8 @@ package cli.command;
 import java.util.Collection;
 import java.util.Collections;
 
-import org.springframework.boot.cli.Command;
-import org.springframework.boot.cli.CommandFactory;
-import org.springframework.boot.cli.SpringCli;
+import org.springframework.boot.cli.command.Command;
+import org.springframework.boot.cli.command.CommandFactory;
 
 /**
  * @author Dave Syer
@@ -29,7 +28,7 @@ import org.springframework.boot.cli.SpringCli;
 public class CustomCommandFactory implements CommandFactory {
 
 	@Override
-	public Collection<Command> getCommands(SpringCli cli) {
+	public Collection<Command> getCommands() {
 		return Collections.<Command> singleton(new CustomCommand());
 	}
 
