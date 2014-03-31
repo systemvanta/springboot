@@ -40,7 +40,7 @@ public class ConfigFileApplicationContextInitializerTests {
 	private Environment environment;
 
 	@Test
-	public void test() {
+	public void initializerPopulatesEnvironment() {
 		assertThat(this.environment.getProperty("foo"), equalTo("bucket"));
 	}
 
