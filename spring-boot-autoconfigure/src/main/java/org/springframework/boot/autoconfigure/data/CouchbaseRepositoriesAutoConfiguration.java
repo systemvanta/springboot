@@ -16,24 +16,15 @@
 
 package org.springframework.boot.autoconfigure.data;
 
-import java.io.IOException;
-import java.net.URISyntaxException;
-
-import javax.annotation.PreDestroy;
-
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.autoconfigure.EnableAutoConfiguration;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnClass;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
-import org.springframework.boot.context.properties.EnableConfigurationProperties;
-import org.springframework.context.annotation.Bean;
+import org.springframework.boot.autoconfigure.couchbase.CouchbaseProperties;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Import;
-import org.springframework.data.couchbase.core.CouchbaseTemplate;
 import org.springframework.data.couchbase.repository.CouchbaseRepository;
 import org.springframework.data.couchbase.repository.config.EnableCouchbaseRepositories;
-
-import com.couchbase.client.CouchbaseClient;
+import org.springframework.data.couchbase.repository.support.CouchbaseRepositoryFactoryBean;
 
 /**
  * {@link EnableAutoConfiguration Auto-configuration} for Spring Data's Couchbase
@@ -45,29 +36,9 @@ import com.couchbase.client.CouchbaseClient;
  * @see EnableCouchbaseRepositories
  */
 @Configuration
-@ConditionalOnClass({ CouchbaseClient.class, CouchbaseRepository.class })
+@ConditionalOnClass({ CouchbaseRepository.class })
+@ConditionalOnMissingBean(CouchbaseRepositoryFactoryBean.class)
 @Import(CouchbaseRepositoriesAutoConfigureRegistrar.class)
-@EnableConfigurationProperties(CouchbaseProperties.class)
 public class CouchbaseRepositoriesAutoConfiguration {
-
-	@Autowired
-	private CouchbaseProperties properties;
-
-	@PreDestroy
-	public void close() throws URISyntaxException, IOException {
-		couchbaseClient().shutdown();
-	}
-
-	@Bean
-	@ConditionalOnMissingBean(CouchbaseClient.class)
-	CouchbaseClient couchbaseClient() throws URISyntaxException, IOException {
-		return this.properties.createClient();
-	}
-
-	@Bean
-	@ConditionalOnMissingBean(CouchbaseTemplate.class)
-	CouchbaseTemplate couchbaseTemplate(CouchbaseClient couchbaseClient) {
-		return new CouchbaseTemplate(couchbaseClient);
-	}
 
 }
