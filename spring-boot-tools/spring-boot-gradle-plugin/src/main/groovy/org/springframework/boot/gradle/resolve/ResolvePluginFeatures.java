@@ -30,8 +30,6 @@ public class ResolvePluginFeatures implements PluginFeatures {
 
 	@Override
 	public void apply(final Project project) {
-		project.getConfigurations().create(
-				SpringBootResolutionStrategy.VERSION_MANAGEMENT_CONFIGURATION);
 		project.getConfigurations().all(new Action<Configuration>() {
 			@Override
 			public void execute(Configuration configuration) {
