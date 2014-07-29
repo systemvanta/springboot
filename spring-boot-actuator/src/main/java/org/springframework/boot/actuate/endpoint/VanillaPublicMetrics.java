@@ -17,7 +17,6 @@
 package org.springframework.boot.actuate.endpoint;
 
 import java.util.Collection;
-import java.util.Collections;
 import java.util.LinkedHashSet;
 
 import org.springframework.boot.actuate.metrics.Metric;
@@ -26,27 +25,21 @@ import org.springframework.util.Assert;
 
 /**
  * Default implementation of {@link PublicMetrics} that exposes all metrics from a
- * {@link MetricReader} along with a collection of configurable {@link PublicMetrics}
- * instances.
+ * {@link MetricReader} along with memory information.
  *
  * @author Dave Syer
  * @author Christian Dupuis
- * @author Stephane Nicoll
+ * @deprecated since 1.2 in favor of {@link SystemPublicMetrics},
+ * {@code MetricReaderPublicMetrics}
  */
-public class VanillaPublicMetrics implements PublicMetrics {
+@Deprecated
+public class VanillaPublicMetrics extends SystemPublicMetrics {
 
 	private final MetricReader reader;
-	private final Collection<PublicMetrics> publicMetrics;
-
-	public VanillaPublicMetrics(MetricReader reader, Collection<PublicMetrics> publicMetrics) {
-		Assert.notNull(reader, "MetricReader must not be null");
-		Assert.notNull(publicMetrics, "PublicMetrics must not be null");
-		this.reader = reader;
-		this.publicMetrics = publicMetrics;
-	}
 
 	public VanillaPublicMetrics(MetricReader reader) {
-		this(reader, Collections.<PublicMetrics>emptyList());
+		Assert.notNull(reader, "MetricReader must not be null");
+		this.reader = reader;
 	}
 
 	@Override
@@ -55,10 +48,7 @@ public class VanillaPublicMetrics implements PublicMetrics {
 		for (Metric<?> metric : this.reader.findAll()) {
 			result.add(metric);
 		}
-		for (PublicMetrics publicMetric : publicMetrics) {
-			result.addAll(publicMetric.metrics());
-		}
-
+		result.addAll(super.metrics());
 		return result;
 	}
 
