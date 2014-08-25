@@ -29,7 +29,8 @@ import org.springframework.context.annotation.Import;
  * @since 1.2.0
  */
 @ConditionalOnClass(javax.transaction.Transaction.class)
-@Import({ BitronixJtaConfiguration.class, AtomikosJtaConfiguration.class })
+@Import({ JndiJtaConfiguration.class, BitronixJtaConfiguration.class,
+		AtomikosJtaConfiguration.class })
 @EnableConfigurationProperties(JtaProperties.class)
 public class JtaAutoConfiguration {
 
