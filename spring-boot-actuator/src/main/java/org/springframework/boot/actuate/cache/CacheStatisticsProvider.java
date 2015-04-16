@@ -22,18 +22,20 @@ import org.springframework.cache.CacheManager;
 /**
  * Provide a {@link CacheStatistics} based on a {@link Cache}.
  *
+ * @param <C> The {@link Cache} type
  * @author Stephane Nicoll
+ * @author Phillip Webb
  * @since 1.3.0
  */
-public interface CacheStatisticsProvider {
+public interface CacheStatisticsProvider<C extends Cache> {
 
 	/**
 	 * Return the current {@link CacheStatistics} snapshot for the specified {@link Cache}
 	 * or {@code null} if the given cache could not be handled.
-	 * @param cache the cache to handle
 	 * @param cacheManager the {@link CacheManager} handling this cache
+	 * @param cache the cache to handle
 	 * @return the current cache statistics or {@code null}
 	 */
-	CacheStatistics getCacheStatistics(Cache cache, CacheManager cacheManager);
+	CacheStatistics getCacheStatistics(CacheManager cacheManager, C cache);
 
 }
