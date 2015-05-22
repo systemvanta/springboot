@@ -19,7 +19,7 @@ package org.springframework.boot.autoconfigure;
 import org.springframework.boot.test.AbstractConfigurationClassTests;
 
 /**
- * Tests for the autoconfigure module's @Configuration classes
+ * Tests for the autoconfigure module's <code>@Configuration</code> classes
  * @author Andy Wilkinson
  */
 public class AutoConfigureConfigurationClassTests extends AbstractConfigurationClassTests {
