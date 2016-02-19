@@ -26,9 +26,8 @@ public interface FailureAnalysisReporter {
 
 	/**
 	 * Reports the given {@code failureAnalysis} to the user.
-	 *
-	 * @param failureAnalysis the analysis
+	 * @param analysis the analysis
 	 */
-	void report(FailureAnalysis failureAnalysis);
+	void report(FailureAnalysis analysis);
 
 }
