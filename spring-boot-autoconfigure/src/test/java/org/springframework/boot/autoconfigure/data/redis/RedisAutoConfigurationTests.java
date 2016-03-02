@@ -25,6 +25,7 @@ import org.junit.Test;
 import redis.clients.jedis.Jedis;
 
 import org.springframework.boot.autoconfigure.context.PropertyPlaceholderAutoConfiguration;
+import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.boot.test.util.EnvironmentTestUtils;
 import org.springframework.context.annotation.AnnotationConfigApplicationContext;
 import org.springframework.data.redis.connection.jedis.JedisConnectionFactory;
@@ -42,6 +43,7 @@ import static org.assertj.core.api.Assertions.assertThat;
  * @author Christoph Strobl
  * @author Eddú Meléndez
  * @author Marco Aust
+ * @author Mark Paluch
  */
 public class RedisAutoConfigurationTests {
 
@@ -93,7 +95,7 @@ public class RedisAutoConfigurationTests {
 
 	@Test
 	public void testRedisConfigurationWithPool() throws Exception {
-		load("spring.redis.host:foo", "spring.redis.pool.max-idle:1");
+		load("spring.redis.host:foo", "spring.redis.jedis.pool.max-idle:1");
 		assertThat(this.context.getBean(JedisConnectionFactory.class).getHostName())
 				.isEqualTo("foo");
 		assertThat(this.context.getBean(JedisConnectionFactory.class).getPoolConfig()
@@ -173,10 +175,15 @@ public class RedisAutoConfigurationTests {
 	private AnnotationConfigApplicationContext doLoad(String... environment) {
 		AnnotationConfigApplicationContext applicationContext = new AnnotationConfigApplicationContext();
 		EnvironmentTestUtils.addEnvironment(applicationContext, environment);
-		applicationContext.register(RedisAutoConfiguration.class,
-				PropertyPlaceholderAutoConfiguration.class);
+		applicationContext.register(RedisAutoConfiguration.JedisRedisConnectionConfiguration.class, RedisAutoConfiguration.RedisConfiguration.class,
+				PropertyPlaceholderAutoConfiguration.class, EnableRedisPropertiesConfiguration.class);
 		applicationContext.refresh();
 		return applicationContext;
+	}
+
+	@EnableConfigurationProperties(RedisProperties.class)
+	private static class EnableRedisPropertiesConfiguration {
+
 	}
 
 }
