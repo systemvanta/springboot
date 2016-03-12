@@ -23,36 +23,42 @@ import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 
+import org.springframework.context.ApplicationContext;
 import org.springframework.core.env.Environment;
-import org.springframework.test.context.TestExecutionListeners;
-import org.springframework.test.context.jdbc.SqlScriptsTestExecutionListener;
-import org.springframework.test.context.support.DependencyInjectionTestExecutionListener;
-import org.springframework.test.context.support.DirtiesContextBeforeModesTestExecutionListener;
-import org.springframework.test.context.support.DirtiesContextTestExecutionListener;
-import org.springframework.test.context.transaction.TransactionalTestExecutionListener;
+import org.springframework.test.context.BootstrapWith;
+import org.springframework.test.context.ContextConfiguration;
+import org.springframework.test.context.web.WebAppConfiguration;
+import org.springframework.test.web.servlet.MockMvc;
 
 /**
- * Test class annotation signifying that the tests are "integration tests" and therefore
- * require full startup in the same way as a production application. Normally used in
- * conjunction with {@code @SpringApplicationConfiguration}.
+ * Test class annotation signifying that the tests are "integration tests" for a
+ * {@link org.springframework.boot.SpringApplication Spring Boot Application}. By default
+ * will load nested {@code @Configuration} classes, or fallback an
+ * {@link SpringApplicationConfiguration @SpringApplicationConfiguration} search. Unless
+ * otherwise configured, a {@link SpringApplicationContextLoader} will be used to load the
+ * {@link ApplicationContext}. Use
+ * {@link SpringApplicationConfiguration @SpringApplicationConfiguration} or
+ * {@link ContextConfiguration @ContextConfiguration} if custom configuration is required.
  * <p>
- * If your test also uses {@code @WebAppConfiguration} consider using the
- * {@link org.springframework.boot.test.context.web.WebIntegrationTest} instead.
+ * It's recommended that {@code @IntegrationTest} is used only for non-web applications
+ * (i.e. not combined with {@link WebAppConfiguration @WebAppConfiguration}). If you want
+ * to start a real embedded servlet container in the same way as a production application
+ * (listening on normal ports) use
+ * {@link org.springframework.boot.test.context.web.WebIntegrationTest @WebIntegrationTest}
+ * instead. If you are testing a web application and want to mock the servlet environment
+ * (for example so that you can use {@link MockMvc}) you should switch to the
+ * {@link SpringApplicationTest @SpringApplicationTest} annotation.
  *
  * @author Dave Syer
+ * @author Phillip Webb
+ * @see SpringApplicationTest
  * @see org.springframework.boot.test.context.web.WebIntegrationTest
  */
+@Target(ElementType.TYPE)
+@Retention(RetentionPolicy.RUNTIME)
 @Documented
 @Inherited
-@Retention(RetentionPolicy.RUNTIME)
-@Target(ElementType.TYPE)
-// Leave out the ServletTestExecutionListener because it only deals with Mock* servlet
-// stuff. A real embedded application will not need the mocks.
-@TestExecutionListeners(listeners = { IntegrationTestPropertiesListener.class,
-		DirtiesContextBeforeModesTestExecutionListener.class,
-		DependencyInjectionTestExecutionListener.class,
-		DirtiesContextTestExecutionListener.class,
-		TransactionalTestExecutionListener.class, SqlScriptsTestExecutionListener.class })
+@BootstrapWith(IntegrationTestContextBootstrapper.class)
 public @interface IntegrationTest {
 
 	/**
