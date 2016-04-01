@@ -82,9 +82,9 @@ import org.springframework.test.context.junit4.SpringRunner;
 public @interface MockBean {
 
 	/**
-	 * The name of the bean that should be registered with the application context. If not
-	 * specified the name will either be generated or, if the mock replaces an existing
-	 * bean, the existing name will be used.
+	 * The name of the bean to register or replace. If not specified the name will either
+	 * be generated or, if the mock replaces an existing bean, the existing name will be
+	 * used.
 	 * @return the name of the bean
 	 */
 	String name() default "";
