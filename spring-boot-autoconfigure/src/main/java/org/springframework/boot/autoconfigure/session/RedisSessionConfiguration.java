@@ -18,34 +18,31 @@ package org.springframework.boot.autoconfigure.session;
 
 import javax.annotation.PostConstruct;
 
-import org.springframework.boot.autoconfigure.condition.ConditionalOnClass;
-import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnBean;
 import org.springframework.boot.autoconfigure.web.ServerProperties;
 import org.springframework.context.annotation.Conditional;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.data.redis.connection.RedisConnectionFactory;
-import org.springframework.session.SessionRepository;
+import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.session.data.redis.RedisOperationsSessionRepository;
 import org.springframework.session.data.redis.config.annotation.web.http.EnableRedisHttpSession;
-import org.springframework.session.data.redis.config.annotation.web.http.RedisHttpSessionConfiguration;
 
 /**
  * Redis backed session auto-configuration.
  *
  * @author Andy Wilkinson
  * @author Tommy Ludwig
+ * @author Eddú Meléndez
  * @since 1.4.0
  */
 @Configuration
-@ConditionalOnClass(RedisConnectionFactory.class)
-@ConditionalOnMissingBean({ SessionRepository.class, RedisHttpSessionConfiguration.class })
+@ConditionalOnBean({RedisTemplate.class})
 @EnableRedisHttpSession
 @Conditional(SessionCondition.class)
 class RedisSessionConfiguration {
 
-	private final ServerProperties serverProperties;
+	private ServerProperties serverProperties;
 
-	private final RedisOperationsSessionRepository sessionRepository;
+	private RedisOperationsSessionRepository sessionRepository;
 
 	RedisSessionConfiguration(ServerProperties serverProperties, RedisOperationsSessionRepository sessionRepository) {
 		this.serverProperties = serverProperties;
