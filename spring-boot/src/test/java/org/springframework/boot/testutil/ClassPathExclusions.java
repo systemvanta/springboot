@@ -23,7 +23,7 @@ import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 
 /**
- * Annotation used in combination with {@link FilteredClassPathRunner} to exclude entries
+ * Annotation used in combination with {@link ModifiedClassPathRunner} to exclude entries
  * from the classpath.
  *
  * @author Andy Wilkinson
