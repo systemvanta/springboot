@@ -33,8 +33,8 @@ import org.springframework.boot.test.autoconfigure.properties.PropertyMapping;
  * Annotation that can be applied to a test class to configure a test database to use
  * instead of any application defined or auto-configured {@link DataSource}.
  *
- * @author Phillip Webb
- * @see TestDatabaseAutoConfiguration
+ * @author Stephane Nicoll
+ * @deprecated since 1.5 in favour of {@link org.springframework.boot.test.autoconfigure.jdbc.AutoConfigureTestDatabase}
  */
 @Target({ ElementType.TYPE, ElementType.METHOD })
 @Retention(RetentionPolicy.RUNTIME)
@@ -42,6 +42,7 @@ import org.springframework.boot.test.autoconfigure.properties.PropertyMapping;
 @Inherited
 @ImportAutoConfiguration
 @PropertyMapping("spring.test.database")
+@Deprecated
 public @interface AutoConfigureTestDatabase {
 
 	/**
@@ -60,6 +61,7 @@ public @interface AutoConfigureTestDatabase {
 	/**
 	 * What the test database can replace.
 	 */
+	@Deprecated
 	enum Replace {
 
 		/**
