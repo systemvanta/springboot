@@ -47,6 +47,7 @@ import org.springframework.web.context.WebApplicationContext;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.options;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 /**
@@ -106,6 +107,11 @@ public class HeapdumpMvcEndpointTests {
 		GZIPInputStream stream = new GZIPInputStream(new ByteArrayInputStream(bytes));
 		byte[] uncompressed = FileCopyUtils.copyToByteArray(stream);
 		assertThat(uncompressed).isEqualTo("HEAPDUMP".getBytes());
+	}
+
+	@Test
+	public void invokeOptionsShouldReturnSize() throws Exception {
+		this.mvc.perform(options("/heapdump")).andExpect(status().isOk());
 	}
 
 	@Import({ JacksonAutoConfiguration.class,
