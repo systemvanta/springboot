@@ -1,5 +1,5 @@
 /*
- * Copyright 2012-2016 the original author or authors.
+ * Copyright 2012-2017 the original author or authors.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -38,6 +38,7 @@ import org.springframework.core.env.Environment;
  * @author Dave Syer
  * @author Oliver Gierke
  * @author Phillip Webb
+ * @author Mark Paluch
  */
 @Configuration
 @ConditionalOnClass(MongoClient.class)
@@ -51,6 +52,8 @@ public class MongoAutoConfiguration {
 
 	private final Environment environment;
 
+	private final MongoClientFactory factory;
+
 	private MongoClient mongo;
 
 	public MongoAutoConfiguration(MongoProperties properties,
@@ -58,6 +61,7 @@ public class MongoAutoConfiguration {
 		this.properties = properties;
 		this.options = options.getIfAvailable();
 		this.environment = environment;
+		this.factory = new MongoClientFactory(properties);
 	}
 
 	@PreDestroy
@@ -70,7 +74,7 @@ public class MongoAutoConfiguration {
 	@Bean
 	@ConditionalOnMissingBean
 	public MongoClient mongo() throws UnknownHostException {
-		this.mongo = this.properties.createMongoClient(this.options, this.environment);
+		this.mongo = this.factory.createMongoClient(this.options, this.environment);
 		return this.mongo;
 	}
 
