@@ -23,10 +23,11 @@ import org.springframework.test.context.MergedContextConfiguration;
  * all of its superclasses for a reactive web application.
  *
  * @author Stephane Nicoll
+ * @since 2.0.0
  */
-class ReactiveWebMergedContextConfiguration extends MergedContextConfiguration {
+public class ReactiveWebMergedContextConfiguration extends MergedContextConfiguration {
 
-	ReactiveWebMergedContextConfiguration(
+	public ReactiveWebMergedContextConfiguration(
 			MergedContextConfiguration mergedConfig) {
 		super(mergedConfig);
 	}
