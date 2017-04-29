@@ -29,24 +29,11 @@ import static org.assertj.core.api.Assertions.assertThat;
 public class AliasedConfigurationPropertySourceTests {
 
 	@Test
-	public void streamShouldInclueAliases() throws Exception {
-		MockConfigurationPropertySource source = new MockConfigurationPropertySource();
-		source.put("foo.bar", "bing");
-		source.put("foo.baz", "biff");
-		ConfigurationPropertySource aliased = source
-				.withAliases(new ConfigurationPropertyNameAliases("foo.bar", "foo.bar1"));
-		assertThat(aliased.stream()).containsExactly(
-				ConfigurationPropertyName.of("foo.bar"),
-				ConfigurationPropertyName.of("foo.bar1"),
-				ConfigurationPropertyName.of("foo.baz"));
-	}
-
-	@Test
 	public void getConfigurationPropertyShouldConsiderAliases() throws Exception {
 		MockConfigurationPropertySource source = new MockConfigurationPropertySource();
 		source.put("foo.bar", "bing");
 		source.put("foo.baz", "biff");
-		ConfigurationPropertySource aliased = source
+		ConfigurationPropertySource aliased = source.nonIterable()
 				.withAliases(new ConfigurationPropertyNameAliases("foo.bar", "foo.bar1"));
 		assertThat(getValue(aliased, "foo.bar")).isEqualTo("bing");
 		assertThat(getValue(aliased, "foo.bar1")).isEqualTo("bing");
@@ -58,7 +45,7 @@ public class AliasedConfigurationPropertySourceTests {
 		MockConfigurationPropertySource source = new MockConfigurationPropertySource();
 		source.put("foo.bar", "bing");
 		source.put("foo.baz", "biff");
-		ConfigurationPropertySource aliased = source
+		ConfigurationPropertySource aliased = source.nonIterable()
 				.withAliases(new ConfigurationPropertyNameAliases("foo.bar", "foo.bar1"));
 		assertThat(getValue(aliased, "foo.baz")).isEqualTo("biff");
 	}
