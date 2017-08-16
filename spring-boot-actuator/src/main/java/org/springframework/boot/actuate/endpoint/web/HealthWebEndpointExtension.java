@@ -16,17 +16,11 @@
 
 package org.springframework.boot.actuate.endpoint.web;
 
-import java.util.HashMap;
-import java.util.Map;
-
 import org.springframework.boot.actuate.endpoint.HealthEndpoint;
 import org.springframework.boot.actuate.health.Health;
-import org.springframework.boot.actuate.health.Status;
 import org.springframework.boot.endpoint.ReadOperation;
 import org.springframework.boot.endpoint.web.WebEndpointExtension;
 import org.springframework.boot.endpoint.web.WebEndpointResponse;
-import org.springframework.http.HttpStatus;
-import org.springframework.util.Assert;
 
 /**
  * {@link WebEndpointExtension} for the {@link HealthEndpoint}.
@@ -42,88 +36,21 @@ import org.springframework.util.Assert;
 @WebEndpointExtension(endpoint = HealthEndpoint.class)
 public class HealthWebEndpointExtension {
 
-	private Map<String, Integer> statusMapping = new HashMap<>();
-
 	private final HealthEndpoint delegate;
 
-	public HealthWebEndpointExtension(HealthEndpoint delegate) {
+	private final HealthStatusHttpMapper statusHttpMapper;
+
+	public HealthWebEndpointExtension(HealthEndpoint delegate,
+			HealthStatusHttpMapper statusHttpMapper) {
 		this.delegate = delegate;
-		setupDefaultStatusMapping();
-	}
-
-	private void setupDefaultStatusMapping() {
-		addStatusMapping(Status.DOWN, 503);
-		addStatusMapping(Status.OUT_OF_SERVICE, 503);
-	}
-
-	/**
-	 * Set specific status mappings.
-	 * @param statusMapping a map of status code to {@link HttpStatus}
-	 */
-	public void setStatusMapping(Map<String, Integer> statusMapping) {
-		Assert.notNull(statusMapping, "StatusMapping must not be null");
-		this.statusMapping = new HashMap<>(statusMapping);
-	}
-
-	/**
-	 * Add specific status mappings to the existing set.
-	 * @param statusMapping a map of status code to {@link HttpStatus}
-	 */
-	public void addStatusMapping(Map<String, Integer> statusMapping) {
-		Assert.notNull(statusMapping, "StatusMapping must not be null");
-		this.statusMapping.putAll(statusMapping);
-	}
-
-	/**
-	 * Add a status mapping to the existing set.
-	 * @param status the status to map
-	 * @param httpStatus the http status
-	 */
-	public void addStatusMapping(Status status, Integer httpStatus) {
-		Assert.notNull(status, "Status must not be null");
-		Assert.notNull(httpStatus, "HttpStatus must not be null");
-		addStatusMapping(status.getCode(), httpStatus);
-	}
-
-	/**
-	 * Add a status mapping to the existing set.
-	 * @param statusCode the status code to map
-	 * @param httpStatus the http status
-	 */
-	public void addStatusMapping(String statusCode, Integer httpStatus) {
-		Assert.notNull(statusCode, "StatusCode must not be null");
-		Assert.notNull(httpStatus, "HttpStatus must not be null");
-		this.statusMapping.put(statusCode, httpStatus);
+		this.statusHttpMapper = statusHttpMapper;
 	}
 
 	@ReadOperation
 	public WebEndpointResponse<Health> getHealth() {
 		Health health = this.delegate.health();
-		Integer status = getStatus(health);
+		Integer status = this.statusHttpMapper.mapStatus(health.getStatus());
 		return new WebEndpointResponse<>(health, status);
-	}
-
-	private int getStatus(Health health) {
-		String code = getUniformValue(health.getStatus().getCode());
-		if (code != null) {
-			return this.statusMapping.keySet().stream()
-					.filter((key) -> code.equals(getUniformValue(key)))
-					.map(this.statusMapping::get).findFirst().orElse(200);
-		}
-		return 200;
-	}
-
-	private String getUniformValue(String code) {
-		if (code == null) {
-			return null;
-		}
-		StringBuilder builder = new StringBuilder();
-		for (char ch : code.toCharArray()) {
-			if (Character.isAlphabetic(ch) || Character.isDigit(ch)) {
-				builder.append(Character.toLowerCase(ch));
-			}
-		}
-		return builder.toString();
 	}
 
 }

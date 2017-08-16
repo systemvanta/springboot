@@ -16,15 +16,10 @@
 
 package org.springframework.boot.actuate.endpoint;
 
-import java.util.Map;
-
-import org.springframework.boot.actuate.health.CompositeHealthIndicator;
 import org.springframework.boot.actuate.health.Health;
-import org.springframework.boot.actuate.health.HealthAggregator;
 import org.springframework.boot.actuate.health.HealthIndicator;
 import org.springframework.boot.endpoint.Endpoint;
 import org.springframework.boot.endpoint.ReadOperation;
-import org.springframework.util.Assert;
 
 /**
  * {@link Endpoint} to expose application health.
@@ -40,37 +35,15 @@ public class HealthEndpoint {
 
 	/**
 	 * Create a new {@link HealthEndpoint} instance.
-	 * @param healthAggregator the health aggregator
-	 * @param healthIndicators the health indicators
+	 * @param healthIndicator the health indicator
 	 */
-	public HealthEndpoint(HealthAggregator healthAggregator,
-			Map<String, HealthIndicator> healthIndicators) {
-		Assert.notNull(healthAggregator, "HealthAggregator must not be null");
-		Assert.notNull(healthIndicators, "HealthIndicators must not be null");
-		CompositeHealthIndicator healthIndicator = new CompositeHealthIndicator(
-				healthAggregator);
-		for (Map.Entry<String, HealthIndicator> entry : healthIndicators.entrySet()) {
-			healthIndicator.addHealthIndicator(getKey(entry.getKey()), entry.getValue());
-		}
+	public HealthEndpoint(HealthIndicator healthIndicator) {
 		this.healthIndicator = healthIndicator;
 	}
 
 	@ReadOperation
 	public Health health() {
 		return this.healthIndicator.health();
-	}
-
-	/**
-	 * Turns the bean name into a key that can be used in the map of health information.
-	 * @param name the bean name
-	 * @return the key
-	 */
-	private String getKey(String name) {
-		int index = name.toLowerCase().indexOf("healthindicator");
-		if (index > 0) {
-			return name.substring(0, index);
-		}
-		return name;
 	}
 
 }

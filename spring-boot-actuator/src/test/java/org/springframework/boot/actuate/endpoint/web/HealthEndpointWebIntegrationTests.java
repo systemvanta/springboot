@@ -24,6 +24,7 @@ import org.junit.runner.RunWith;
 import org.springframework.boot.actuate.endpoint.HealthEndpoint;
 import org.springframework.boot.actuate.health.Health;
 import org.springframework.boot.actuate.health.HealthIndicator;
+import org.springframework.boot.actuate.health.HealthIndicatorFactory;
 import org.springframework.boot.actuate.health.OrderedHealthAggregator;
 import org.springframework.context.ConfigurableApplicationContext;
 import org.springframework.context.annotation.Bean;
@@ -67,13 +68,14 @@ public class HealthEndpointWebIntegrationTests {
 		@Bean
 		public HealthEndpoint healthEndpoint(
 				Map<String, HealthIndicator> healthIndicators) {
-			return new HealthEndpoint(new OrderedHealthAggregator(), healthIndicators);
+			return new HealthEndpoint(new HealthIndicatorFactory().createHealthIndicator(
+					new OrderedHealthAggregator(), healthIndicators));
 		}
 
 		@Bean
 		public HealthWebEndpointExtension healthWebEndpointExtension(
 				HealthEndpoint delegate) {
-			return new HealthWebEndpointExtension(delegate);
+			return new HealthWebEndpointExtension(delegate, new HealthStatusHttpMapper());
 		}
 
 		@Bean
