@@ -32,6 +32,11 @@ public enum OperationType {
 	/**
 	 * A write operation.
 	 */
-	WRITE
+	WRITE,
+
+	/**
+	 * A delete operation.
+	 */
+	DELETE
 
 }
