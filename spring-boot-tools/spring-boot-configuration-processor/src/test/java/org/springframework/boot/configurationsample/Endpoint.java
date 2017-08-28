@@ -37,14 +37,6 @@ public @interface Endpoint {
 
 	boolean enabledByDefault() default true;
 
-	Type[] types() default {};
-
-	enum Type {
-
-		JMX,
-
-		WEB
-
-	}
+	EndpointExposure[] exposure() default {};
 
 }
