@@ -35,7 +35,7 @@ public @interface Endpoint {
 
 	String id();
 
-	boolean enabledByDefault() default true;
+	DefaultEnablement defaultEnablement() default DefaultEnablement.NEUTRAL;
 
 	EndpointExposure[] exposure() default {};
 
