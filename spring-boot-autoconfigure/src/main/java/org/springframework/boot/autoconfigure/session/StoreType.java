@@ -32,6 +32,11 @@ public enum StoreType {
 	REDIS,
 
 	/**
+	 * Mongo backed sessions.
+	 */
+	MONGO,
+
+	/**
 	 * JDBC backed sessions.
 	 */
 	JDBC,
