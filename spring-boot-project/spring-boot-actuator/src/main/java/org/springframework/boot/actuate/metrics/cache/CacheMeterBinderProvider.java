@@ -24,10 +24,11 @@ import org.springframework.cache.Cache;
 /**
  * Provide a {@link MeterBinder} based on a {@link Cache}.
  *
+ * @param <C> The cache type
  * @author Stephane Nicoll
  * @since 2.0.0
  */
-public interface CacheMeterBinderProvider {
+public interface CacheMeterBinderProvider<C extends Cache> {
 
 	/**
 	 * Return the {@link MeterBinder} managing the specified {@link Cache} or {@code null}
@@ -37,6 +38,6 @@ public interface CacheMeterBinderProvider {
 	 * @param tags tags to apply to all recorded metrics
 	 * @return a {@link MeterBinder} handling the specified {@link Cache} or {@code null}
 	 */
-	MeterBinder getMeterBinder(Cache cache, String name, Iterable<Tag> tags);
+	MeterBinder getMeterBinder(C cache, String name, Iterable<Tag> tags);
 
 }
