@@ -33,9 +33,10 @@ class DiscoveredWebEndpoint extends AbstractDiscoveredEndpoint<WebOperation>
 
 	private final String rootPath;
 
-	DiscoveredWebEndpoint(EndpointDiscoverer<?, ?> discoverer, String id, String rootPath,
-			boolean enabledByDefault, Collection<WebOperation> operations) {
-		super(discoverer, id, enabledByDefault, operations);
+	DiscoveredWebEndpoint(EndpointDiscoverer<?, ?> discoverer, Object endpointBean,
+			String id, String rootPath, boolean enabledByDefault,
+			Collection<WebOperation> operations) {
+		super(discoverer, endpointBean, id, enabledByDefault, operations);
 		this.rootPath = rootPath;
 	}
 
@@ -43,5 +44,4 @@ class DiscoveredWebEndpoint extends AbstractDiscoveredEndpoint<WebOperation>
 	public String getRootPath() {
 		return this.rootPath;
 	}
-
 }
