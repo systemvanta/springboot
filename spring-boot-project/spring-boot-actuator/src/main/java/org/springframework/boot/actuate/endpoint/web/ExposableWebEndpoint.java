@@ -24,6 +24,7 @@ import org.springframework.boot.actuate.endpoint.ExposableEndpoint;
  * @author Phillip Webb
  * @since 2.0.0
  */
-public interface ExposableWebEndpoint extends ExposableEndpoint<WebOperation> {
+public interface ExposableWebEndpoint
+		extends ExposableEndpoint<WebOperation>, PathMappedEndpoint {
 
 }
