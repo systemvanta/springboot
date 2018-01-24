@@ -25,8 +25,6 @@ import org.springframework.boot.actuate.endpoint.Operation;
 import org.springframework.boot.actuate.endpoint.annotation.DiscoveredOperationMethod;
 import org.springframework.boot.actuate.endpoint.annotation.EndpointDiscoverer;
 import org.springframework.boot.actuate.endpoint.invoke.OperationInvoker;
-import org.springframework.boot.actuate.endpoint.invoke.OperationParameter;
-import org.springframework.boot.actuate.endpoint.invoke.ParameterMappingException;
 import org.springframework.boot.actuate.endpoint.invoke.ParameterValueMapper;
 import org.springframework.boot.actuate.endpoint.web.PathMapper;
 import org.springframework.context.ApplicationContext;
@@ -54,7 +52,7 @@ public class ControllerEndpointDiscoverer
 	public ControllerEndpointDiscoverer(ApplicationContext applicationContext,
 			PathMapper endpointPathMapper,
 			Collection<EndpointFilter<ExposableControllerEndpoint>> filters) {
-		super(applicationContext, new NoOpParameterValueMapper(), Collections.emptyList(),
+		super(applicationContext, ParameterValueMapper.NONE, Collections.emptyList(),
 				filters);
 		Assert.notNull(endpointPathMapper, "EndpointPathMapper must not be null");
 		this.endpointPathMapper = endpointPathMapper;
@@ -86,19 +84,6 @@ public class ControllerEndpointDiscoverer
 	protected OperationKey createOperationKey(Operation operation) {
 		throw new IllegalStateException(
 				"ControllerEndpoints must not declare operations");
-	}
-
-	/**
-	 * {@link ParameterValueMapper} that does nothing.
-	 */
-	private static class NoOpParameterValueMapper implements ParameterValueMapper {
-
-		@Override
-		public Object mapParameterValue(OperationParameter parameter, Object value)
-				throws ParameterMappingException {
-			return value;
-		}
-
 	}
 
 }

@@ -18,13 +18,12 @@ package org.springframework.boot.actuate.endpoint.web.annotation;
 
 import java.util.Collections;
 
-import org.springframework.boot.actuate.endpoint.ExposableEndpoint;
 import org.springframework.boot.actuate.endpoint.Operation;
 import org.springframework.boot.actuate.endpoint.annotation.AbstractDiscoveredEndpoint;
 import org.springframework.boot.actuate.endpoint.annotation.EndpointDiscoverer;
 
 /**
- * A discovered {@link ExposableEndpoint controller endpoint}.
+ * A discovered {@link ExposableControllerEndpoint controller endpoint}.
  *
  * @author Phillip Webb
  */
