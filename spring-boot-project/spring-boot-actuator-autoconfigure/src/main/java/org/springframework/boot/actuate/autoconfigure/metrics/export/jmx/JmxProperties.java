@@ -24,28 +24,16 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
  * {@link ConfigurationProperties} for configuring JMX metrics export.
  *
  * @author Jon Schneider
+ * @author Stephane Nicoll
  * @since 2.0.0
  */
 @ConfigurationProperties(prefix = "management.metrics.export.jmx")
 public class JmxProperties {
 
 	/**
-	 * Whether exporting of metrics to this backend is enabled.
-	 */
-	private Boolean enabled;
-
-	/**
 	 * Step size (i.e. reporting frequency) to use.
 	 */
-	private Duration step;
-
-	public Boolean getEnabled() {
-		return this.enabled;
-	}
-
-	public void setEnabled(Boolean enabled) {
-		this.enabled = enabled;
-	}
+	private Duration step = Duration.ofMinutes(1);
 
 	public Duration getStep() {
 		return this.step;
