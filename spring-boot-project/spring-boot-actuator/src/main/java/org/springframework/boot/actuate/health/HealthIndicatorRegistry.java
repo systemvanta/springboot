@@ -31,7 +31,7 @@ import java.util.Map;
 public interface HealthIndicatorRegistry {
 
 	/**
-	 * Registers the given {@code healthIndicator}, associating it with the
+	 * Registers the given {@link HealthIndicator}, associating it with the
 	 * given {@code name}.
 	 * @param name the name of the indicator
 	 * @param healthIndicator the indicator
@@ -41,7 +41,7 @@ public interface HealthIndicatorRegistry {
 	void register(String name, HealthIndicator healthIndicator);
 
 	/**
-	 * Unregisters the {@code HealthIndicator} previously registered with the
+	 * Unregisters the {@link HealthIndicator} previously registered with the
 	 * given {@code name}.
 	 * @param name the name of the indicator
 	 * @return the unregistered indicator, or {@code null} if no indicator was
@@ -50,7 +50,7 @@ public interface HealthIndicatorRegistry {
 	HealthIndicator unregister(String name);
 
 	/**
-	 * Returns the health indicator registered with the given {@code name}.
+	 * Returns the {@link HealthIndicator} registered with the given {@code name}.
 	 * @param name the name of the indicator
 	 * @return the health indicator, or {@code null} if no indicator was
 	 * registered with the given {@code name}.
