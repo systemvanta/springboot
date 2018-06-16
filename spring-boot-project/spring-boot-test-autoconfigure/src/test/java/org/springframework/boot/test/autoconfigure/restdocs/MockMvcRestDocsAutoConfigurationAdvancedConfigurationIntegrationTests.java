@@ -38,6 +38,8 @@ import org.springframework.util.FileSystemUtils;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.springframework.restdocs.hypermedia.HypermediaDocumentation.linkWithRel;
 import static org.springframework.restdocs.hypermedia.HypermediaDocumentation.links;
+import static org.springframework.restdocs.payload.PayloadDocumentation.fieldWithPath;
+import static org.springframework.restdocs.payload.PayloadDocumentation.responseFields;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 
 /**
@@ -72,6 +74,7 @@ public class MockMvcRestDocsAutoConfigurationAdvancedConfigurationIntegrationTes
 		assertThat(new File(defaultSnippetsDir, "curl-request.md"))
 				.has(contentContaining("'http://localhost:8080/'"));
 		assertThat(new File(defaultSnippetsDir, "links.md")).isFile();
+		assertThat(new File(defaultSnippetsDir, "response-fields.md")).isFile();
 	}
 
 	private Condition<File> contentContaining(String toContain) {
@@ -90,6 +93,18 @@ public class MockMvcRestDocsAutoConfigurationAdvancedConfigurationIntegrationTes
 		@Override
 		public void customize(MockMvcRestDocumentationConfigurer configurer) {
 			configurer.snippets().withTemplateFormat(TemplateFormats.markdown());
+		}
+
+	}
+
+	@TestConfiguration
+	public static class CustomizationConfiguration2
+			implements RestDocsMockMvcConfigurationCustomizer {
+
+		@Override
+		public void customize(MockMvcRestDocumentationConfigurer configurer) {
+			configurer.snippets().withAdditionalDefaults(
+					responseFields(fieldWithPath("_links.self").description("Main URL")));
 		}
 
 	}
