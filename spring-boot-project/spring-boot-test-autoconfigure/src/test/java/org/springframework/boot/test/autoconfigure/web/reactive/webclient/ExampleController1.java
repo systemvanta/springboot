@@ -36,4 +36,9 @@ public class ExampleController1 {
 		return Mono.just("one");
 	}
 
+	@GetMapping("/one/error")
+	public Mono<String> error() {
+		throw new RuntimeException("foo");
+	}
+
 }
