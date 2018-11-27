@@ -48,4 +48,9 @@ public class WebFluxTestAllControllersIntegrationTests {
 				.expectBody(String.class).isEqualTo("two");
 	}
 
+	@Test
+	public void shouldFindJsonController() {
+		this.webClient.get().uri("/json").exchange().expectStatus().isOk();
+	}
+
 }
