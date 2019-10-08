@@ -18,14 +18,13 @@ package org.springframework.boot.web.embedded.jetty;
 
 import java.io.IOException;
 
-import javax.servlet.ServletContext;
 import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletRequestWrapper;
 import javax.servlet.http.HttpServletResponse;
 
 import org.eclipse.jetty.http.HttpMethod;
 import org.eclipse.jetty.server.Request;
 import org.eclipse.jetty.server.handler.ErrorHandler;
+import org.eclipse.jetty.server.handler.ErrorHandler.ErrorPageMapper;
 
 /**
  * Variation of Jetty's {@link ErrorHandler} that supports all {@link HttpMethod
@@ -36,7 +35,7 @@ import org.eclipse.jetty.server.handler.ErrorHandler;
  *
  * @author Phillip Webb
  */
-class JettyEmbeddedErrorHandler extends ErrorHandler {
+class JettyEmbeddedErrorHandler extends ErrorHandler implements ErrorPageMapper {
 
 	private final ErrorHandler delegate;
 
@@ -47,32 +46,20 @@ class JettyEmbeddedErrorHandler extends ErrorHandler {
 	@Override
 	public void handle(String target, Request baseRequest, HttpServletRequest request, HttpServletResponse response)
 			throws IOException {
-		String method = request.getMethod();
-		if (!HttpMethod.GET.is(method) && !HttpMethod.POST.is(method) && !HttpMethod.HEAD.is(method)) {
-			request = new ErrorHttpServletRequest(request);
-		}
 		this.delegate.handle(target, baseRequest, request, response);
 	}
 
-	private static class ErrorHttpServletRequest extends HttpServletRequestWrapper {
+	@Override
+	public boolean errorPageForMethod(String method) {
+		return true;
+	}
 
-		private boolean simulateGetMethod = true;
-
-		ErrorHttpServletRequest(HttpServletRequest request) {
-			super(request);
+	@Override
+	public String getErrorPage(HttpServletRequest request) {
+		if (this.delegate instanceof ErrorPageMapper) {
+			return ((ErrorPageMapper) this.delegate).getErrorPage(request);
 		}
-
-		@Override
-		public String getMethod() {
-			return (this.simulateGetMethod ? HttpMethod.GET.toString() : super.getMethod());
-		}
-
-		@Override
-		public ServletContext getServletContext() {
-			this.simulateGetMethod = false;
-			return super.getServletContext();
-		}
-
+		return null;
 	}
 
 }
