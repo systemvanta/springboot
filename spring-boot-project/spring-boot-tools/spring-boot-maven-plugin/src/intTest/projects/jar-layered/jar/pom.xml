@@ -22,7 +22,9 @@
 							<goal>repackage</goal>
 						</goals>
 						<configuration>
-							<layout>LAYERED_JAR</layout>
+							<layered>
+								<enabled>true</enabled>
+							</layered>
 						</configuration>
 					</execution>
 				</executions>
