@@ -16,13 +16,13 @@
 
 package org.springframework.boot.autoconfigure.data.neo4j.country;
 
+import org.springframework.data.neo4j.core.schema.GeneratedValue;
+import org.springframework.data.neo4j.core.schema.Id;
+import org.springframework.data.neo4j.core.schema.Node;
+
 import java.io.Serializable;
 
-import org.neo4j.ogm.annotation.GeneratedValue;
-import org.neo4j.ogm.annotation.Id;
-import org.neo4j.ogm.annotation.NodeEntity;
-
-@NodeEntity
+@Node
 public class Country implements Serializable {
 
 	private static final long serialVersionUID = 1L;
@@ -32,9 +32,6 @@ public class Country implements Serializable {
 	private Long id;
 
 	private String name;
-
-	public Country() {
-	}
 
 	public Country(String name) {
 		this.name = name;
