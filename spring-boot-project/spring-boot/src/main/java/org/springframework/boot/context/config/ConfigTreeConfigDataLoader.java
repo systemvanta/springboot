@@ -31,7 +31,7 @@ import org.springframework.boot.env.ConfigTreePropertySource;
 class ConfigTreeConfigDataLoader implements ConfigDataLoader<ConfigTreeConfigDataLocation> {
 
 	@Override
-	public ConfigData load(ConfigTreeConfigDataLocation location) throws IOException {
+	public ConfigData load(ConfigDataLoaderContext context, ConfigTreeConfigDataLocation location) throws IOException {
 		Path path = location.getPath();
 		String name = "Config tree '" + path + "'";
 		ConfigTreePropertySource source = new ConfigTreePropertySource(name, path);
