@@ -16,15 +16,15 @@
 
 package org.springframework.boot.configurationsample.importbean;
 
-import org.springframework.boot.configurationsample.ConfigurationPropertiesImport;
+import org.springframework.boot.configurationsample.ImportAsConfigurationPropertiesBean;
 
 /**
  * An import of a java bean and a value object.
  *
  * @author Phillip Webb
  */
-@ConfigurationPropertiesImport(type = ImportedJavaBean.class, prefix = "jb")
-@ConfigurationPropertiesImport(type = ImportedValueObject.class, prefix = "vo")
+@ImportAsConfigurationPropertiesBean(type = ImportedJavaBean.class, prefix = "jb")
+@ImportAsConfigurationPropertiesBean(type = ImportedValueObject.class, prefix = "vo")
 public class ImportRepeatedConfigurationPropertiesBean {
 
 }
