@@ -23,7 +23,7 @@ import com.fasterxml.jackson.annotation.JsonProperty;
  *
  * @author Scott Frederick
  */
-class DockerRegistryTokenAuthentication extends DockerRegistryAuthentication {
+class DockerRegistryTokenAuthentication extends JsonEncodedDockerRegistryAuthentication {
 
 	@JsonProperty("identitytoken")
 	private final String token;
