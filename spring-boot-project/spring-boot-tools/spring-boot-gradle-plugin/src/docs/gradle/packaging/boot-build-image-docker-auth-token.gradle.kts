@@ -13,7 +13,7 @@ tasks.getByName<BootJar>("bootJar") {
 // tag::docker-auth-token[]
 tasks.getByName<BootBuildImage>("bootBuildImage") {
 	docker {
-		registry {
+		builderRegistry {
 			token = "9cbaf023786cd7..."
 		}
 	}

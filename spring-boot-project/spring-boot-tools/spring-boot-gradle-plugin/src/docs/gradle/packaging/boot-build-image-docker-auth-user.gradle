@@ -10,7 +10,7 @@ bootJar {
 // tag::docker-auth-user[]
 bootBuildImage {
 	docker {
-		registry {
+		builderRegistry {
 			username = "user"
 			password = "secret"
 			url = "https://docker.example.com/v1/"
