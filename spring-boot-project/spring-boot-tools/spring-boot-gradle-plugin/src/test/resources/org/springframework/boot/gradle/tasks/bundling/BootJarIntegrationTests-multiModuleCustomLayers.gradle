@@ -20,7 +20,7 @@ bootJar {
 		}
 		dependencies {
 			intoLayer("subproject-dependencies") {
-				include "org.example.projects:*"
+				includeProjectDependencies()
 			}
 			intoLayer("snapshot-dependencies") {
 				include "*:*:*SNAPSHOT"
