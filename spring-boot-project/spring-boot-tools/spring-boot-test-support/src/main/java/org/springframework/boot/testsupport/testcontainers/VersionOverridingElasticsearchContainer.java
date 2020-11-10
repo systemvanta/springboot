@@ -22,16 +22,17 @@ import org.testcontainers.elasticsearch.ElasticsearchContainer;
  * Extension of {@link ElasticsearchContainer} to override default version.
  *
  * @author Scott Frederick
+ * @since 2.3.6
  */
 public class VersionOverridingElasticsearchContainer extends ElasticsearchContainer {
 
 	/**
-	 * Elasticsearch Docker base URL
+	 * Elasticsearch Docker base URL.
 	 */
 	private static final String ELASTICSEARCH_IMAGE = "docker.elastic.co/elasticsearch/elasticsearch";
 
 	/**
-	 * Elasticsearch version
+	 * Elasticsearch version.
 	 */
 	protected static final String ELASTICSEARCH_VERSION = Version.CURRENT.toString();
 
