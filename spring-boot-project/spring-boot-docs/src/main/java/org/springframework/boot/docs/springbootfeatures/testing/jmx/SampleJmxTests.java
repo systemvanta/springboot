@@ -16,7 +16,9 @@
 
 package org.springframework.boot.docs.springbootfeatures.testing.jmx;
 
+// tag::code[]
 import javax.management.MBeanServer;
+import javax.management.MalformedObjectNameException;
 
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -26,13 +28,8 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 
-/**
- * Example integration test that uses JMX.
- *
- * @author Stephane Nicoll
- */
-@SuppressWarnings("unused")
-// tag::code[]
+import static org.assertj.core.api.Assertions.assertThat;
+
 @ExtendWith(SpringExtension.class)
 @SpringBootTest(properties = "spring.jmx.enabled=true")
 @DirtiesContext
@@ -42,7 +39,8 @@ class SampleJmxTests {
 	private MBeanServer mBeanServer;
 
 	@Test
-	void exampleTest() {
+	void exampleTest() throws MalformedObjectNameException {
+		assertThat(this.mBeanServer.getDomains()).contains("java.lang");
 		// ...
 	}
 

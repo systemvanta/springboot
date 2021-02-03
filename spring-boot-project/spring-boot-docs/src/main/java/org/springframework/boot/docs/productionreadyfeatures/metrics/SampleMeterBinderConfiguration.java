@@ -16,31 +16,26 @@
 
 package org.springframework.boot.docs.productionreadyfeatures.metrics;
 
+// tag::code[]
 import io.micrometer.core.instrument.Gauge;
 import io.micrometer.core.instrument.binder.MeterBinder;
 
 import org.springframework.context.annotation.Bean;
 
-/**
- * Example to show configuration of a custom {@link MeterBinder}.
- *
- * @author Andy Wilkinson
- */
 public class SampleMeterBinderConfiguration {
 
-	// tag::code[]
 	@Bean
 	MeterBinder queueSize(Queue queue) {
 		return (registry) -> Gauge.builder("queueSize", queue::size).register(registry);
 	}
-	// end::code[]
 
-	static class Queue {
+}
+// end::code[]
 
-		int size() {
-			return 5;
-		}
+class Queue {
 
+	int size() {
+		return 5;
 	}
 
 }
