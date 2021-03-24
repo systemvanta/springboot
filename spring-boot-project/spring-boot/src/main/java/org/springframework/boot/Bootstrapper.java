@@ -24,7 +24,9 @@ package org.springframework.boot;
  * @since 2.4.0
  * @see SpringApplication#addBootstrapper(Bootstrapper)
  * @see BootstrapRegistry
+ * @deprecated since 2.4.5 in favor of {@link BootstrapRegistryInitializer}
  */
+@Deprecated
 public interface Bootstrapper {
 
 	/**
