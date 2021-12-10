@@ -16,15 +16,12 @@
 
 package org.springframework.boot.configurationsample.immutable;
 
-import org.springframework.boot.configurationsample.MetaConstructorBinding;
-
 /**
  * Simple immutable properties with several constructors.
  *
  * @author Stephane Nicoll
  */
 @SuppressWarnings("unused")
-@MetaConstructorBinding
 public class ImmutableClassConstructorBindingProperties {
 
 	private final String name;

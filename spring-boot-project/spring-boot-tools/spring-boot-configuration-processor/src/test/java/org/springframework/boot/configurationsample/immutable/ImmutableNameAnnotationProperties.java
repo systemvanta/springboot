@@ -17,7 +17,6 @@
 package org.springframework.boot.configurationsample.immutable;
 
 import org.springframework.boot.configurationsample.ConfigurationProperties;
-import org.springframework.boot.configurationsample.ConstructorBinding;
 import org.springframework.boot.configurationsample.Name;
 
 /**
@@ -26,7 +25,6 @@ import org.springframework.boot.configurationsample.Name;
  * @author Phillip Webb
  */
 @ConfigurationProperties("named")
-@ConstructorBinding
 public class ImmutableNameAnnotationProperties {
 
 	private final String imports;
