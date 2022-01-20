@@ -1,5 +1,5 @@
 /*
- * Copyright 2012-2021 the original author or authors.
+ * Copyright 2012-2022 the original author or authors.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -34,6 +34,10 @@ import org.springframework.security.web.SecurityFilterChain;
 		properties = { "server.error.include-message=always", "spring.security.user.name=username",
 				"spring.security.user.password=password" })
 class NoSessionErrorPageTests extends AbstractErrorPageTests {
+
+	NoSessionErrorPageTests() {
+		super("");
+	}
 
 	@org.springframework.boot.test.context.TestConfiguration(proxyBeanMethods = false)
 	static class SecurityConfiguration {
