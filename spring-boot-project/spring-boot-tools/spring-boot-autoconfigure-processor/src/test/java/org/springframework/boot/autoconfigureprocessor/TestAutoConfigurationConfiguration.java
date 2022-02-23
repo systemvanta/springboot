@@ -26,6 +26,6 @@ import java.io.OutputStream;
  */
 @TestAutoConfiguration(before = InputStream.class, beforeName = { "test.before1", "test.before2" },
 		after = OutputStream.class, afterName = { "test.after1", "test.after2" })
-public class TestAutoConfigurationConfiguration {
+class TestAutoConfigurationConfiguration {
 
 }
