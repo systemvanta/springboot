@@ -27,7 +27,7 @@ import io.micrometer.observation.ObservationRegistry.ObservationConfig;
 
 /**
  * {@link ObservationHandlerGrouping} used by {@link ObservationAutoConfiguration} if
- * micrometer-tracing is not on the classpath.
+ * micrometer-tracing is not on the classpath but micrometer-core is.
  *
  * Groups all {@link MeterObservationHandler} into a
  * {@link FirstMatchingCompositeObservationHandler}. All other handlers are added to the
