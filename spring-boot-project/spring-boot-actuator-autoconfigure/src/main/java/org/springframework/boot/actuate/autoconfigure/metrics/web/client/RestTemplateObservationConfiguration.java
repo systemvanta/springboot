@@ -16,7 +16,6 @@
 
 package org.springframework.boot.actuate.autoconfigure.metrics.web.client;
 
-import io.micrometer.observation.Observation;
 import io.micrometer.observation.ObservationRegistry;
 
 import org.springframework.beans.factory.ObjectProvider;
@@ -39,8 +38,8 @@ import org.springframework.web.client.RestTemplate;
  * @author Brian Clozel
  */
 @Configuration(proxyBeanMethods = false)
-@ConditionalOnClass({ RestTemplate.class, Observation.class })
-@ConditionalOnBean({ RestTemplateBuilder.class, ObservationRegistry.class })
+@ConditionalOnClass(RestTemplate.class)
+@ConditionalOnBean(RestTemplateBuilder.class)
 @SuppressWarnings("deprecation")
 class RestTemplateObservationConfiguration {
 
