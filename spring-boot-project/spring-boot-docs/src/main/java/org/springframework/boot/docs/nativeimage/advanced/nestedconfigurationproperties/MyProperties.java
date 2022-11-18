@@ -42,19 +42,3 @@ public class MyProperties {
 	// @fold:off
 
 }
-
-class Nested {
-
-	private int number;
-
-	// @fold:on // getters / setters...
-	public int getNumber() {
-		return this.number;
-	}
-
-	public void setNumber(int number) {
-		this.number = number;
-	}
-	// @fold:off
-
-}
