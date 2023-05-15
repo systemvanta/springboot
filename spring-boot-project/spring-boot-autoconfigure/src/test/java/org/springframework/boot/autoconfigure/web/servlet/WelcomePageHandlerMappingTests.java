@@ -116,7 +116,6 @@ class WelcomePageHandlerMappingTests {
 				.perform(get("/").header(HttpHeaders.ACCEPT, ""))
 				.andExpect(status().isOk())
 				.andExpect(forwardedUrl("index.html")));
-
 	}
 
 	@Test
