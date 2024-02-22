@@ -22,7 +22,6 @@ import org.springframework.boot.autoconfigure.service.connection.ConnectionDetai
 
 /**
  * Details required to establish a connection to a Zipkin server.
- *
  * <p>
  * Note: {@linkplain #getSpanEndpoint()} is only read once and passed to a bean of type
  * {@link HttpEndpointSupplier.Factory} which defaults to no-op (constant).
