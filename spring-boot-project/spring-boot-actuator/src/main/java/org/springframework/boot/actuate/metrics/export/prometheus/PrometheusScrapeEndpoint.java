@@ -16,14 +16,12 @@
 
 package org.springframework.boot.actuate.metrics.export.prometheus;
 
+import java.io.ByteArrayOutputStream;
 import java.io.IOException;
-import java.io.StringWriter;
-import java.io.Writer;
-import java.util.Enumeration;
 import java.util.Set;
 
-import io.prometheus.client.Collector.MetricFamilySamples;
-import io.prometheus.client.CollectorRegistry;
+import io.prometheus.metrics.model.registry.PrometheusRegistry;
+import io.prometheus.metrics.model.snapshots.MetricSnapshots;
 
 import org.springframework.boot.actuate.endpoint.annotation.Endpoint;
 import org.springframework.boot.actuate.endpoint.annotation.ReadOperation;
@@ -44,30 +42,28 @@ public class PrometheusScrapeEndpoint {
 
 	private static final int METRICS_SCRAPE_CHARS_EXTRA = 1024;
 
-	private final CollectorRegistry collectorRegistry;
+	private final PrometheusRegistry prometheusRegistry;
 
 	private volatile int nextMetricsScrapeSize = 16;
 
-	public PrometheusScrapeEndpoint(CollectorRegistry collectorRegistry) {
-		this.collectorRegistry = collectorRegistry;
+	public PrometheusScrapeEndpoint(PrometheusRegistry prometheusRegistry) {
+		this.prometheusRegistry = prometheusRegistry;
 	}
 
-	@ReadOperation(producesFrom = TextOutputFormat.class)
-	public WebEndpointResponse<String> scrape(TextOutputFormat format, @Nullable Set<String> includedNames) {
+	@ReadOperation(producesFrom = PrometheusOutputFormat.class)
+	public WebEndpointResponse<String> scrape(PrometheusOutputFormat format, @Nullable Set<String> includedNames) {
 		try {
-			Writer writer = new StringWriter(this.nextMetricsScrapeSize);
-			Enumeration<MetricFamilySamples> samples = (includedNames != null)
-					? this.collectorRegistry.filteredMetricFamilySamples(includedNames)
-					: this.collectorRegistry.metricFamilySamples();
-			format.write(writer, samples);
+			ByteArrayOutputStream outputStream = new ByteArrayOutputStream(this.nextMetricsScrapeSize);
+			MetricSnapshots metricSnapshots = (includedNames != null)
+					? this.prometheusRegistry.scrape(includedNames::contains) : this.prometheusRegistry.scrape();
+			format.write(outputStream, metricSnapshots);
 
-			String scrapePage = writer.toString();
+			String scrapePage = outputStream.toString();
 			this.nextMetricsScrapeSize = scrapePage.length() + METRICS_SCRAPE_CHARS_EXTRA;
 
 			return new WebEndpointResponse<>(scrapePage, format);
 		}
 		catch (IOException ex) {
-			// This actually never happens since StringWriter doesn't throw an IOException
 			throw new IllegalStateException("Writing metrics failed", ex);
 		}
 	}
