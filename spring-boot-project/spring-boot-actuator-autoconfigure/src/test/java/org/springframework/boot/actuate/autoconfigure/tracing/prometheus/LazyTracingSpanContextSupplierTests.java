@@ -23,17 +23,18 @@ import org.junit.jupiter.api.Test;
 
 import org.springframework.beans.BeansException;
 import org.springframework.beans.factory.ObjectProvider;
-import org.springframework.boot.actuate.autoconfigure.tracing.prometheus.PrometheusExemplarsAutoConfiguration.LazyTracingSpanContextSupplier;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.BDDMockito.given;
 import static org.mockito.Mockito.mock;
 
 /**
- * Tests for {@link LazyTracingSpanContextSupplier}.
+ * Tests for
+ * {@link org.springframework.boot.actuate.autoconfigure.tracing.prometheus.PrometheusSimpleclientExemplarsAutoConfiguration.LazyTracingSpanContextSupplier}.
  *
  * @author Andy Wilkinson
  */
+@SuppressWarnings("removal")
 class LazyTracingSpanContextSupplierTests {
 
 	private final Tracer tracer = mock(Tracer.class);
@@ -62,7 +63,7 @@ class LazyTracingSpanContextSupplierTests {
 
 	};
 
-	private final LazyTracingSpanContextSupplier spanContextSupplier = new LazyTracingSpanContextSupplier(
+	private final org.springframework.boot.actuate.autoconfigure.tracing.prometheus.PrometheusSimpleclientExemplarsAutoConfiguration.LazyTracingSpanContextSupplier spanContextSupplier = new org.springframework.boot.actuate.autoconfigure.tracing.prometheus.PrometheusSimpleclientExemplarsAutoConfiguration.LazyTracingSpanContextSupplier(
 			this.objectProvider);
 
 	@Test

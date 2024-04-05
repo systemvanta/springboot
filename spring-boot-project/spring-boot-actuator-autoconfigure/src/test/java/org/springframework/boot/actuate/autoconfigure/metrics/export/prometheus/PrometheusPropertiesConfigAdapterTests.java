@@ -29,7 +29,6 @@ import static org.assertj.core.api.Assertions.assertThat;
  *
  * @author Mirko Sobeck
  */
-@SuppressWarnings("deprecation")
 class PrometheusPropertiesConfigAdapterTests
 		extends AbstractPropertiesConfigAdapterTests<PrometheusProperties, PrometheusPropertiesConfigAdapter> {
 
@@ -42,14 +41,6 @@ class PrometheusPropertiesConfigAdapterTests
 		PrometheusProperties properties = new PrometheusProperties();
 		properties.setDescriptions(false);
 		assertThat(new PrometheusPropertiesConfigAdapter(properties).descriptions()).isFalse();
-	}
-
-	@Test
-	void whenPropertiesHistogramFlavorIsSetAdapterHistogramFlavorReturnsIt() {
-		PrometheusProperties properties = new PrometheusProperties();
-		properties.setHistogramFlavor(io.micrometer.prometheus.HistogramFlavor.VictoriaMetrics);
-		assertThat(new PrometheusPropertiesConfigAdapter(properties).histogramFlavor())
-			.isEqualTo(io.micrometer.prometheus.HistogramFlavor.VictoriaMetrics);
 	}
 
 	@Test
