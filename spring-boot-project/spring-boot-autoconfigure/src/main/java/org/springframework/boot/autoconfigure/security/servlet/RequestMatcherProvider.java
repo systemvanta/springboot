@@ -1,5 +1,5 @@
 /*
- * Copyright 2012-2020 the original author or authors.
+ * Copyright 2012-2025 the original author or authors.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -16,7 +16,6 @@
 
 package org.springframework.boot.autoconfigure.security.servlet;
 
-import org.springframework.http.HttpMethod;
 import org.springframework.security.web.util.matcher.RequestMatcher;
 
 /**
@@ -24,9 +23,11 @@ import org.springframework.security.web.util.matcher.RequestMatcher;
  * Spring Security.
  *
  * @author Madhura Bhave
- * @author Chris Bono
  * @since 2.0.5
+ * @deprecated since 3.5.0 for removal in 3.8.0 in favor of
+ * {@code org.springframework.boot.autoconfigure.security.servlet.RequestMatcherProvider}
  */
+@Deprecated(since = "3.5.0", forRemoval = true)
 @FunctionalInterface
 public interface RequestMatcherProvider {
 
@@ -35,17 +36,6 @@ public interface RequestMatcherProvider {
 	 * @param pattern the request pattern
 	 * @return a request matcher
 	 */
-	default RequestMatcher getRequestMatcher(String pattern) {
-		return getRequestMatcher(pattern, null);
-	}
-
-	/**
-	 * Return the {@link RequestMatcher} to be used for the specified pattern and http
-	 * method.
-	 * @param pattern the request pattern
-	 * @param httpMethod the http method
-	 * @return a request matcher
-	 */
-	RequestMatcher getRequestMatcher(String pattern, HttpMethod httpMethod);
+	RequestMatcher getRequestMatcher(String pattern);
 
 }
