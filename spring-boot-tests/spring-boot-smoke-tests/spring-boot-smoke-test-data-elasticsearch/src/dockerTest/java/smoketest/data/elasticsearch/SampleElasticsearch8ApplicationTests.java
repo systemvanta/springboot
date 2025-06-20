@@ -18,6 +18,7 @@ package smoketest.data.elasticsearch;
 
 import java.util.UUID;
 
+import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import org.testcontainers.elasticsearch.ElasticsearchContainer;
 import org.testcontainers.junit.jupiter.Container;
@@ -39,12 +40,13 @@ import static org.assertj.core.api.Assertions.assertThat;
  */
 @Testcontainers(disabledWithoutDocker = true)
 @DataElasticsearchTest
+@Disabled("Elasticsearch client v9 needs extra config with v8")
 class SampleElasticsearch8ApplicationTests {
 
 	@Container
 	@ServiceConnection
 	@Ssl
-	static final ElasticsearchContainer elasticSearch = new ElasticsearchContainer(TestImage.ELASTICSEARCH.toString())
+	static final ElasticsearchContainer elasticSearch = new ElasticsearchContainer(TestImage.ELASTICSEARCH_8.toString())
 		.withPassword("my-custom-password");
 
 	@Autowired
