@@ -17,7 +17,7 @@
 package org.springframework.boot.loader.tools;
 
 import java.io.IOException;
-import java.security.DigestInputStream;
+import java.io.InputStream;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.util.HexFormat;
@@ -26,8 +26,13 @@ import java.util.HexFormat;
  * Utility class used to calculate digests.
  *
  * @author Phillip Webb
+ * @author Andy Wilkinson
+ * @deprecated since 3.4.8 for removal in 4.0.0 without replacement
  */
+@Deprecated(since = "3.4.8", forRemoval = true)
 final class Digest {
+
+	private static final int BUFFER_SIZE = 32 * 1024;
 
 	private Digest() {
 	}
@@ -40,10 +45,14 @@ final class Digest {
 	 */
 	static String sha1(InputStreamSupplier supplier) throws IOException {
 		try {
-			try (DigestInputStream inputStream = new DigestInputStream(supplier.openStream(),
-					MessageDigest.getInstance("SHA-1"))) {
-				inputStream.readAllBytes();
-				return HexFormat.of().formatHex(inputStream.getMessageDigest().digest());
+			MessageDigest messageDigest = MessageDigest.getInstance("SHA-1");
+			try (InputStream inputStream = supplier.openStream()) {
+				byte[] buffer = new byte[BUFFER_SIZE];
+				int bytesRead;
+				while ((bytesRead = inputStream.read(buffer)) != -1) {
+					messageDigest.update(buffer, 0, bytesRead);
+				}
+				return HexFormat.of().formatHex(messageDigest.digest());
 			}
 		}
 		catch (NoSuchAlgorithmException ex) {
