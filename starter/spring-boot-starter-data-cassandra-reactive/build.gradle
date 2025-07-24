@@ -22,7 +22,7 @@ description = "Starter for using Cassandra distributed database and Spring Data 
 
 dependencies {
 	api(project(":starter:spring-boot-starter-cassandra"))
+	api(project(":starter:spring-boot-starter-reactor"))
 
 	api(project(":module:spring-boot-data-cassandra"))
-	api(project(":module:spring-boot-reactor"))
 }
