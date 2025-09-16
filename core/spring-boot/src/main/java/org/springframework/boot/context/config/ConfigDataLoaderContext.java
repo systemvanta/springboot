@@ -16,7 +16,7 @@
 
 package org.springframework.boot.context.config;
 
-import org.springframework.boot.ConfigurableBootstrapContext;
+import org.springframework.boot.bootstrap.ConfigurableBootstrapContext;
 import org.springframework.boot.env.EnvironmentPostProcessor;
 
 /**
