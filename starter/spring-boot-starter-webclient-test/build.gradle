@@ -24,4 +24,6 @@ dependencies {
 	api(project(":starter:spring-boot-starter-jackson-test"))
 	api(project(":starter:spring-boot-starter-test"))
 	api(project(":starter:spring-boot-starter-webclient"))
+
+	api(project(":module:spring-boot-webclient-test"))
 }
