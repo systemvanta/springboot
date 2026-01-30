@@ -1,5 +1,5 @@
 /*
- * Copyright 2012-2024 the original author or authors.
+ * Copyright 2012-present the original author or authors.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -24,16 +24,19 @@ import com.rabbitmq.stream.Address;
 import com.rabbitmq.stream.Environment;
 import org.awaitility.Awaitility;
 import org.junit.jupiter.api.Test;
-import org.testcontainers.containers.RabbitMQContainer;
 import org.testcontainers.images.builder.Transferable;
 import org.testcontainers.junit.jupiter.Container;
 import org.testcontainers.junit.jupiter.Testcontainers;
+import org.testcontainers.rabbitmq.RabbitMQContainer;
 
 import org.springframework.amqp.rabbit.annotation.RabbitListener;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.amqp.autoconfigure.EnvironmentBuilderCustomizer;
 import org.springframework.boot.amqp.autoconfigure.RabbitAutoConfiguration;
+import org.springframework.boot.amqp.autoconfigure.RabbitConnectionDetails;
 import org.springframework.boot.amqp.autoconfigure.RabbitStreamConnectionDetails;
+import org.springframework.boot.amqp.testcontainers.RabbitContainerConnectionDetailsFactory.RabbitMqContainerConnectionDetails;
+import org.springframework.boot.amqp.testcontainers.RabbitStreamContainerConnectionDetailsFactory.RabbitMqStreamContainerConnectionDetails;
 import org.springframework.boot.autoconfigure.ImportAutoConfiguration;
 import org.springframework.boot.testcontainers.service.connection.ServiceConnection;
 import org.springframework.boot.testsupport.container.TestImage;
@@ -47,9 +50,11 @@ import org.springframework.test.context.junit.jupiter.SpringJUnitConfig;
 import static org.assertj.core.api.Assertions.assertThat;
 
 /**
- * Tests for {@link RabbitStreamContainerConnectionDetailsFactory}.
+ * Tests for {@link RabbitStreamContainerConnectionDetailsFactory} with a single container
+ * that's only used for streams.
  *
  * @author Eddú Meléndez
+ * @author Andy Wilkinson
  */
 @SpringJUnitConfig
 @TestPropertySource(
@@ -60,7 +65,7 @@ class RabbitStreamContainerConnectionDetailsFactoryIntegrationTests {
 	private static final int RABBITMQ_STREAMS_PORT = 5552;
 
 	@Container
-	@ServiceConnection
+	@ServiceConnection(type = RabbitStreamConnectionDetails.class)
 	static final RabbitMQContainer rabbit = getRabbitMqStreamContainer();
 
 	private static RabbitMQContainer getRabbitMqStreamContainer() {
@@ -72,7 +77,10 @@ class RabbitStreamContainerConnectionDetailsFactoryIntegrationTests {
 	}
 
 	@Autowired(required = false)
-	private RabbitStreamConnectionDetails connectionDetails;
+	private RabbitConnectionDetails connectionDetails;
+
+	@Autowired(required = false)
+	private RabbitStreamConnectionDetails streamConnectionDetails;
 
 	@Autowired
 	private RabbitStreamTemplate rabbitStreamTemplate;
@@ -82,11 +90,11 @@ class RabbitStreamContainerConnectionDetailsFactoryIntegrationTests {
 
 	@Test
 	void connectionCanBeMadeToRabbitContainer() {
-		assertThat(this.connectionDetails).isNotNull();
+		assertThat(this.connectionDetails).isNotInstanceOf(RabbitMqContainerConnectionDetails.class);
+		assertThat(this.streamConnectionDetails).isInstanceOf(RabbitMqStreamContainerConnectionDetails.class);
 		this.rabbitStreamTemplate.convertAndSend("message");
 		Awaitility.waitAtMost(Duration.ofMinutes(4))
 			.untilAsserted(() -> assertThat(this.listener.messages).containsExactly("message"));
-
 	}
 
 	@Configuration(proxyBeanMethods = false)
@@ -95,17 +103,13 @@ class RabbitStreamContainerConnectionDetailsFactoryIntegrationTests {
 
 		@Bean
 		StreamAdmin streamAdmin(Environment env) {
-			return new StreamAdmin(env, sc -> {
-				sc.stream("stream.queue1").create();
-			});
+			return new StreamAdmin(env, (sc) -> sc.stream("stream.queue1").create());
 		}
 
 		@Bean
 		EnvironmentBuilderCustomizer environmentBuilderCustomizer() {
-			return env -> {
-				Address entrypoint = new Address(rabbit.getHost(), rabbit.getMappedPort(RABBITMQ_STREAMS_PORT));
-				env.addressResolver(address -> entrypoint);
-			};
+			return (env) -> env.addressResolver(
+					(address) -> new Address(rabbit.getHost(), rabbit.getMappedPort(RABBITMQ_STREAMS_PORT)));
 		}
 
 		@Bean
