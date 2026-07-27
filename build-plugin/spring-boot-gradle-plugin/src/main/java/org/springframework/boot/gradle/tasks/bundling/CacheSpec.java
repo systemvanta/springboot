@@ -26,6 +26,8 @@ import org.gradle.api.tasks.Input;
 import org.jspecify.annotations.Nullable;
 
 import org.springframework.boot.buildpack.platform.build.Cache;
+import org.springframework.boot.gradle.tasks.bundling.LocalCacheSpec.BindCacheSpec;
+import org.springframework.boot.gradle.tasks.bundling.LocalCacheSpec.VolumeCacheSpec;
 
 /**
  * Configuration for an image building cache.
@@ -77,6 +79,7 @@ public class CacheSpec {
 	/**
 	 * Configures an image cache using the given {@code action}.
 	 * @param action the action
+	 * @since 4.2.0
 	 */
 	public void image(Action<ImageCacheSpec> action) {
 		if (this.cache != null) {
@@ -85,34 +88,6 @@ public class CacheSpec {
 		ImageCacheSpec spec = this.objectFactory.newInstance(ImageCacheSpec.class);
 		action.execute(spec);
 		this.cache = Cache.image(spec.getName().get());
-	}
-
-	/**
-	 * Configuration for an image building cache stored in a Docker volume.
-	 */
-	public abstract static class VolumeCacheSpec {
-
-		/**
-		 * Returns the name of the cache.
-		 * @return the cache name
-		 */
-		@Input
-		public abstract Property<String> getName();
-
-	}
-
-	/**
-	 * Configuration for an image building cache stored in a bind mount.
-	 */
-	public abstract static class BindCacheSpec {
-
-		/**
-		 * Returns the source of the cache.
-		 * @return the cache source
-		 */
-		@Input
-		public abstract Property<String> getSource();
-
 	}
 
 	/**

@@ -19,6 +19,8 @@ package org.springframework.boot.maven;
 import org.jspecify.annotations.Nullable;
 
 import org.springframework.boot.buildpack.platform.build.Cache;
+import org.springframework.boot.maven.LocalCacheInfo.BindCacheInfo;
+import org.springframework.boot.maven.LocalCacheInfo.VolumeCacheInfo;
 import org.springframework.util.Assert;
 
 /**
@@ -79,54 +81,6 @@ public class CacheInfo {
 		String name = cacheInfo.getName();
 		Assert.state(name != null, "'name' must not be null");
 		return new CacheInfo(Cache.image(name));
-	}
-
-	/**
-	 * Encapsulates configuration of an image building cache stored in a volume.
-	 */
-	public static class VolumeCacheInfo {
-
-		private @Nullable String name;
-
-		public VolumeCacheInfo() {
-		}
-
-		VolumeCacheInfo(String name) {
-			this.name = name;
-		}
-
-		public @Nullable String getName() {
-			return this.name;
-		}
-
-		void setName(@Nullable String name) {
-			this.name = name;
-		}
-
-	}
-
-	/**
-	 * Encapsulates configuration of an image building cache stored in a bind mount.
-	 */
-	public static class BindCacheInfo {
-
-		private @Nullable String source;
-
-		public BindCacheInfo() {
-		}
-
-		BindCacheInfo(String name) {
-			this.source = name;
-		}
-
-		public @Nullable String getSource() {
-			return this.source;
-		}
-
-		void setSource(@Nullable String source) {
-			this.source = source;
-		}
-
 	}
 
 	/**
